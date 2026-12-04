@@ -1,0 +1,167 @@
+{
+  "language": "English",
+  "code": "en",
+  "dir": "ltr",
+  "nav": {
+    "home": "Home",
+    "storefront": "Storefront",
+    "infrastructure": "Infrastructure",
+    "templates": "Templates",
+    "api": "API Docs"
+  },
+  "hero": {
+    "title": "NexCart Render",
+    "subtitle": "AI-Powered Ecommerce Creative Infrastructure",
+    "description": "Transform product data into production-ready Pinterest imagery and short-form video at scale. Built for merchants, agencies, and automation workflows.",
+    "ctaPrimary": "Explore Storefront",
+    "ctaSecondary": "View API Docs"
+  },
+  "storefront": {
+    "title": "Editorial Storefront",
+    "subtitle": "Curated product collections with magazine-quality presentation",
+    "featured": "Featured Collection",
+    "newArrivals": "New Arrivals",
+    "bestsellers": "Best Sellers",
+    "viewAll": "View All",
+    "addToCart": "Add to Cart",
+    "quickView": "Quick View",
+    "outOfStock": "Out of Stock",
+    "priceFrom": "From",
+    "sale": "Sale"
+  },
+  "infrastructure": {
+    "title": "Rendering Infrastructure",
+    "subtitle": "Enterprise-grade pipelines for creative automation",
+    "pinterest": {
+      "title": "Pinterest Image Rendering",
+      "description": "Generate 1000×1500px product pins with brand, headline, benefits, pricing, and CTA. Optimized for Pinterest's visual discovery algorithm."
+    },
+    "video": {
+      "title": "Short-Form Video Rendering",
+      "description": "Produce MP4 videos (TikTok, Reels, Shorts) with 4-scene narrative arcs, emotion-driven styling, audio mixing, and platform-specific encoding."
+    },
+    "shopify": {
+      "title": "Shopify Integration",
+      "description": "Sync product catalogs, pull live imagery, and push rendered assets back to Shopify metafields — all via typed Python client."
+    },
+    "workflow": {
+      "title": "Workflow Orchestration",
+      "description": "n8n-ready webhooks and deterministic outputs for CI/CD pipelines, scheduled campaigns, and event-driven creative generation."
+    }
+  },
+  "templates": {
+    "title": "Template Previewer",
+    "subtitle": "Live preview of rendering templates with your data",
+    "pinterest": "Pinterest Pin",
+    "video": "Video Frame Scrubber",
+    "theme": "Design Theme",
+    "preset": {
+      "editorial": "Editorial Storefront",
+      "campaign": "High-Contrast Campaign Grid",
+      "blueprint": "Infrastructure Blueprint"
+    },
+    "controls": {
+      "headline": "Headline",
+      "subtitle": "Subtitle",
+      "brand": "Brand",
+      "productImage": "Product Image URL",
+      "price": "Price",
+      "cta": "Call to Action",
+      "benefit1": "Benefit 1",
+      "benefit2": "Benefit 2",
+      "benefit3": "Benefit 3",
+      "render": "Render Preview",
+      "download": "Download"
+    }
+  },
+  "themes": {
+    "editorial": {
+      "name": "Editorial Storefront",
+      "description": "Magazine-inspired, whitespace-rich, typography-forward"
+    },
+    "campaign": {
+      "name": "High-Contrast Campaign Grid",
+      "description": "Bold colors, strong CTAs, conversion-optimized"
+    },
+    "blueprint": {
+      "name": "Infrastructure Blueprint",
+      "description": "Technical diagram view of the rendering pipeline"
+    }
+  },
+  "products": {
+    "sample1": {
+      "name": "Minimalist Ceramic Vase Set",
+      "headline": "Sculptural forms for modern living",
+      "subtitle": "Hand-thrown stoneware in matte neutrals",
+      "price": "$89.00",
+      "cta": "Shop Collection",
+      "benefits": ["Food-safe glaze", "Dishwasher safe", "Artisan crafted"],
+      "image": "https://images.unsplash.com/photo-1583496661160-4b5b5b5b5b5b?w=800"
+    },
+    "sample2": {
+      "name": "Organic Cotton Weighted Blanket",
+      "headline": "Deeper sleep, naturally",
+      "subtitle": "15lb breathable layers for year-round comfort",
+      "price": "$149.00",
+      "cta": "Get Better Sleep",
+      "benefits": ["GOTS certified organic", "Glass bead filling", "Machine washable"],
+      "image": "https://images.unsplash.com/photo-1584103375221-1d3c5b5b5b5b?w=800"
+    },
+    "sample3": {
+      "name": "Modular Desk Organizer System",
+      "headline": "Your workflow, organized",
+      "subtitle": "Magnetic modules snap into infinite configurations",
+      "price": "$67.00",
+      "cta": "Build Yours",
+      "benefits": ["Aircraft aluminum", "Strong neodymium magnets", "Lifetime warranty"],
+      "image": "https://images.unsplash.com/photo-1593642634315-48f5414c3ad9?w=800"
+    },
+    "sample4": {
+      "name": "Artisan Pour-Over Coffee Kit",
+      "headline": "Ritual-grade coffee at home",
+      "subtitle": "Ceramic dripper, carafe, and precision scale",
+      "price": "$124.00",
+      "cta": "Brew Better",
+      "benefits": ["Barista-tested design", "Borosilicate glass", "Includes 50 filters"],
+      "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800"
+    },
+    "sample5": {
+      "name": "Recycled Cashmere Throw",
+      "headline": "Luxury with a lighter footprint",
+      "subtitle": "Regenerated fibers, heirloom softness",
+      "price": "$195.00",
+      "cta": "Feel the Difference",
+      "benefits": ["100% recycled cashmere", "Carbon neutral shipping", "Heirloom quality"],
+      "image": "https://images.unsplash.com/photo-1603491013675-2b5b5b5b5b5b?w=800"
+    },
+    "sample6": {
+      "name": "Smart Garden Hydroponic Kit",
+      "headline": "Fresh herbs year-round",
+      "subtitle": "Automated lighting, self-watering, app-controlled",
+      "price": "$229.00",
+      "cta": "Start Growing",
+      "benefits": ["Grows 12 plants at once", "Vacation mode included", "Non-GMO seed pods"],
+      "image": "https://images.unsplash.com/photo-1585320806297-9794b3e4b1a8?w=800"
+    }
+  },
+  "footer": {
+    "product": "Product",
+    "company": "Company",
+    "resources": "Resources",
+    "legal": "Legal",
+    "rendering": "Rendering API",
+    "storefront": "Storefront Demo",
+    "templates": "Template Library",
+    "integrations": "Integrations",
+    "about": "About Us",
+    "careers": "Careers",
+    "blog": "Blog",
+    "docs": "Documentation",
+    "apiRef": "API Reference",
+    "status": "System Status",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "cookies": "Cookie Policy",
+    "copyright": "© 2025 NexCart Render. All rights reserved."
+  }
+}

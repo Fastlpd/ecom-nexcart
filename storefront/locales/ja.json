@@ -1,0 +1,167 @@
+{
+  "language": "日本語",
+  "code": "ja",
+  "dir": "rtl",
+  "nav": {
+    "home": "ホーム",
+    "storefront": "ストアフロント",
+    "infrastructure": "インフラストラクチャ",
+    "templates": "テンプレート",
+    "api": "API ドキュメント"
+  },
+  "hero": {
+    "title": "NexCart Render",
+    "subtitle": "AI搭載Eコマースクリエイティブ基盤",
+    "description": "商品データをPinterest対応画像とショートフォーム動画に大規模変換。マーチャント、代理店、自動化ワークフロー向けに設計。",
+    "ctaPrimary": "ストアフロントを探索",
+    "ctaSecondary": "APIドキュメントを見る"
+  },
+  "storefront": {
+    "title": "エディトリアルストアフロント",
+    "subtitle": "雑誌品質のプレゼンテーションでキュレートされた商品コレクション",
+    "featured": "注目コレクション",
+    "newArrivals": "新着商品",
+    "bestsellers": "ベストセラー",
+    "viewAll": "すべて見る",
+    "addToCart": "カートに追加",
+    "quickView": "クイックビュー",
+    "outOfStock": "在庫切れ",
+    "priceFrom": "¥",
+    "sale": "セール"
+  },
+  "infrastructure": {
+    "title": "レンダリングインフラストラクチャ",
+    "subtitle": "クリエイティブ自動化のためのエンタープライズグレードパイプライン",
+    "pinterest": {
+      "title": "Pinterest画像レンダリング",
+      "description": "ブランド、見出し、メリット、価格、CTA付き1000×1500px商品ピンを生成。Pinterestのビジュアル発見アルゴリズムに最適化。"
+    },
+    "video": {
+      "title": "ショートフォーム動画レンダリング",
+      "description": "4シーン物語構成、感情駆動スタイリング、音声ミキシング、プラットフォーム固有エンコーディングでMP4動画(TikTok、Reels、Shorts)を制作。"
+    },
+    "shopify": {
+      "title": "Shopify統合",
+      "description": "商品カタログ同期、ライブ画像取得、レンダリング済みアセットをShopifyメタフィールドに送信——型付きPythonクライアント経由。"
+    },
+    "workflow": {
+      "title": "ワークフローオーケストレーション",
+      "description": "n8n対応Webhookと決定論的出力でCI/CDパイプライン、スケジュールキャンペーン、イベント駆動型クリエイティブ生成を実現。"
+    }
+  },
+  "templates": {
+    "title": "テンプレートプレビュー",
+    "subtitle": "あなたのデータでレンダリングテンプレートをライブプレビュー",
+    "pinterest": "Pinterestピン",
+    "video": "動画フレームスクラバー",
+    "theme": "デザインテーマ",
+    "preset": {
+      "editorial": "エディトリアルストアフロント",
+      "campaign": "ハイコントラストキャンペーングリッド",
+      "blueprint": "インフラストラクチャブループリント"
+    },
+    "controls": {
+      "headline": "見出し",
+      "subtitle": "サブタイトル",
+      "brand": "ブランド",
+      "productImage": "商品画像URL",
+      "price": "価格",
+      "cta": "コールトゥアクション",
+      "benefit1": "メリット1",
+      "benefit2": "メリット2",
+      "benefit3": "メリット3",
+      "render": "プレビューをレンダリング",
+      "download": "ダウンロード"
+    }
+  },
+  "themes": {
+    "editorial": {
+      "name": "エディトリアルストアフロント",
+      "description": "雑誌風、余白豊富、タイポグラフィ重視"
+    },
+    "campaign": {
+      "name": "ハイコントラストキャンペーングリッド",
+      "description": "大胆な色、強力なCTA、コンバージョン最適化"
+    },
+    "blueprint": {
+      "name": "インフラストラクチャブループリント",
+      "description": "レンダリングパイプラインの技術図ビュー"
+    }
+  },
+  "products": {
+    "sample1": {
+      "name": "ミニマリスト陶器花瓶セット",
+      "headline": "モダンライフのための彫刻的フォルム",
+      "subtitle": "手作りストーンウェア、マットなニュートラル",
+      "price": "¥13,500",
+      "cta": "コレクションを見る",
+      "benefits": ["食品安全釉薬", "食洗機対応", "職人手作り"],
+      "image": "https://images.unsplash.com/photo-1583496661160-4b5b5b5b5b5b?w=800"
+    },
+    "sample2": {
+      "name": "オーガニックコットン加重ブランケット",
+      "headline": "自然な深い眠り",
+      "subtitle": "通気性の良い15lbレイヤーでオールシーズン快適",
+      "price": "¥22,500",
+      "cta": "より良い睡眠を",
+      "benefits": ["GOTSオーガニック認証", "ガラスビーズ詰め物", "洗濯機洗い可"],
+      "image": "https://images.unsplash.com/photo-1584103375221-1d3c5b5b5b5b?w=800"
+    },
+    "sample3": {
+      "name": "モジュラーデスクオーガナイザーシステム",
+      "headline": "ワークフローを整理",
+      "subtitle": "マグネットモジュールで無限の構成が可能",
+      "price": "¥10,200",
+      "cta": "自分だけのを作る",
+      "benefits": ["航空機グレードアルミニウム", "強力ネオジム磁石", "生涯保証"],
+      "image": "https://images.unsplash.com/photo-1593642634315-48f5414c3ad9?w=800"
+    },
+    "sample4": {
+      "name": "職人ポアオーバーコーヒーキット",
+      "headline": "自宅で儀式的コーヒー",
+      "subtitle": "セラミックドリッパー、カラフェ、精密スケール",
+      "price": "¥18,800",
+      "cta": "より良く淹れる",
+      "benefits": ["バリスタテスト済みデザイン", "ホウケイ酸ガラス", "フィルター50枚付属"],
+      "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800"
+    },
+    "sample5": {
+      "name": "リサイクルカシミアスロー",
+      "headline": "軽いフットプリントのラグジュアリー",
+      "subtitle": "再生繊維、受け継がれる柔らかさ",
+      "price": "¥29,500",
+      "cta": "違いを感じる",
+      "benefits": ["100%リサイクルカシミア", "カーボンニュートラル配送", "ヘリテージ品質"],
+      "image": "https://images.unsplash.com/photo-1603491013675-2b5b5b5b5b5b?w=800"
+    },
+    "sample6": {
+      "name": "スマートガーデン水耕栽培キット",
+      "headline": "一年中フレッシュなハーブ",
+      "subtitle": "自動照明、自動給水、アプリ制御",
+      "price": "¥34,800",
+      "cta": "栽培を始める",
+      "benefits": ["同時に12植物栽培", "バケーションモード付き", "非遺伝子組換えシードポッド"],
+      "image": "https://images.unsplash.com/photo-1585320806297-9794b3e4b1a8?w=800"
+    }
+  },
+  "footer": {
+    "product": "製品",
+    "company": "企業情報",
+    "resources": "リソース",
+    "legal": "法的事項",
+    "rendering": "レンダリングAPI",
+    "storefront": "ストアフロントデモ",
+    "templates": "テンプレートライブラリ",
+    "integrations": "インテグレーション",
+    "about": "当社について",
+    "careers": "採用情報",
+    "blog": "ブログ",
+    "docs": "ドキュメント",
+    "apiRef": "APIリファレンス",
+    "status": "システムステータス",
+    "privacy": "プライバシーポリシー",
+    "terms": "利用規約",
+    "cookies": "クッキーポリシー",
+    "copyright": "© 2025 NexCart Render. All rights reserved."
+  }
+}

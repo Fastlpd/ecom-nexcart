@@ -1,0 +1,167 @@
+{
+  "language": "Español",
+  "code": "es",
+  "dir": "ltr",
+  "nav": {
+    "home": "Inicio",
+    "storefront": "Escaparate",
+    "infrastructure": "Infraestructura",
+    "templates": "Plantillas",
+    "api": "Documentación API"
+  },
+  "hero": {
+    "title": "NexCart Render",
+    "subtitle": "Infraestructura Creativa de Ecommerce con IA",
+    "description": "Transforma datos de producto en imágenes listas para Pinterest y video de formato corto a escala. Diseñado para comerciantes, agencias y flujos de automatización.",
+    "ctaPrimary": "Explorar Escaparate",
+    "ctaSecondary": "Ver Documentación API"
+  },
+  "storefront": {
+    "title": "Escaparate Editorial",
+    "subtitle": "Colecciones de productos curadas con presentación calidad revista",
+    "featured": "Colección Destacada",
+    "newArrivals": "Novedades",
+    "bestsellers": "Más Vendidos",
+    "viewAll": "Ver Todo",
+    "addToCart": "Añadir al Carrito",
+    "quickView": "Vista Rápida",
+    "outOfStock": "Agotado",
+    "priceFrom": "Desde",
+    "sale": "Oferta"
+  },
+  "infrastructure": {
+    "title": "Infraestructura de Renderizado",
+    "subtitle": "Pipelines de grado empresarial para automatización creativa",
+    "pinterest": {
+      "title": "Renderizado de Imágenes Pinterest",
+      "description": "Genera pines de producto 1000×1500px con marca, titular, beneficios, precios y CTA. Optimizado para el algoritmo de descubrimiento visual de Pinterest."
+    },
+    "video": {
+      "title": "Renderizado de Video Formato Corto",
+      "description": "Produce videos MP4 (TikTok, Reels, Shorts) con arcos narrativos de 4 escenas, estilo guiado por emociones, mezcla de audio y codificación específica por plataforma."
+    },
+    "shopify": {
+      "title": "Integración Shopify",
+      "description": "Sincroniza catálogos de productos, obtiene imágenes en vivo y envía activos renderizados a metafields de Shopify — todo mediante cliente Python tipado."
+    },
+    "workflow": {
+      "title": "Orquestación de Workflows",
+      "description": "Webhooks listos para n8n y salidas deterministas para pipelines CI/CD, campañas programadas y generación creativa dirigida por eventos."
+    }
+  },
+  "templates": {
+    "title": "Vista Previa de Plantillas",
+    "subtitle": "Previsualización en vivo de plantillas de renderizado con tus datos",
+    "pinterest": "Pin de Pinterest",
+    "video": "Scrubber de Frames de Video",
+    "theme": "Tema de Diseño",
+    "preset": {
+      "editorial": "Escaparate Editorial",
+      "campaign": "Cuadrícula de Campaña Alto Contraste",
+      "blueprint": "Plano de Infraestructura"
+    },
+    "controls": {
+      "headline": "Titular",
+      "subtitle": "Subtítulo",
+      "brand": "Marca",
+      "productImage": "URL Imagen Producto",
+      "price": "Precio",
+      "cta": "Llamada a la Acción",
+      "benefit1": "Beneficio 1",
+      "benefit2": "Beneficio 2",
+      "benefit3": "Beneficio 3",
+      "render": "Renderizar Vista Previa",
+      "download": "Descargar"
+    }
+  },
+  "themes": {
+    "editorial": {
+      "name": "Escaparate Editorial",
+      "description": "Inspirado en revistas, rico en espacios, centrado en tipografía"
+    },
+    "campaign": {
+      "name": "Cuadrícula de Campaña Alto Contraste",
+      "description": "Colores audaces, CTAs fuertes, optimizado para conversión"
+    },
+    "blueprint": {
+      "name": "Plano de Infraestructura",
+      "description": "Vista de diagrama técnico del pipeline de renderizado"
+    }
+  },
+  "products": {
+    "sample1": {
+      "name": "Set de Jarrones Cerámicos Minimalistas",
+      "headline": "Formas escultóricas para vida moderna",
+      "subtitle": "Gres torneado a mano en neutros mate",
+      "price": "89,00 €",
+      "cta": "Comprar Colección",
+      "benefits": ["Esmalte apto alimentario", "Apto lavavajillas", "Artesanal"],
+      "image": "https://images.unsplash.com/photo-1583496661160-4b5b5b5b5b5b?w=800"
+    },
+    "sample2": {
+      "name": "Manta Ponderada Algodón Orgánico",
+      "headline": "Sueño más profundo, naturalmente",
+      "subtitle": "15lb capas transpirables para confort todo el año",
+      "price": "149,00 €",
+      "cta": "Dormir Mejor",
+      "benefits": ["Certificado GOTS orgánico", "Relleno microesferas vidrio", "Lavable a máquina"],
+      "image": "https://images.unsplash.com/photo-1584103375221-1d3c5b5b5b5b?w=800"
+    },
+    "sample3": {
+      "name": "Sistema Organizador Escritorio Modular",
+      "headline": "Tu flujo de trabajo, organizado",
+      "subtitle": "Módulos magnéticos encajan en configuraciones infinitas",
+      "price": "67,00 €",
+      "cta": "Construye el Tuyo",
+      "benefits": ["Aluminio aeronáutico", "Imanes neodimio potentes", "Garantía de por vida"],
+      "image": "https://images.unsplash.com/photo-1593642634315-48f5414c3ad9?w=800"
+    },
+    "sample4": {
+      "name": "Kit Café Pour-Over Artesanal",
+      "headline": "Café ritual en casa",
+      "subtitle": "Gotero cerámico, jarra y báscula de precisión",
+      "price": "124,00 €",
+      "cta": "Prepara Mejor",
+      "benefits": ["Diseño probado baristas", "Vidrio borosilicato", "Incluye 50 filtros"],
+      "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800"
+    },
+    "sample5": {
+      "name": "Manta Cachemira Reciclada",
+      "headline": "Lujo con huella ligera",
+      "subtitle": "Fibras regeneradas, suavidad heredada",
+      "price": "195,00 €",
+      "cta": "Siente la Diferencia",
+      "benefits": ["100% cachemira reciclada", "Envío neutro carbono", "Calidad heredada"],
+      "image": "https://images.unsplash.com/photo-1603491013675-2b5b5b5b5b5b?w=800"
+    },
+    "sample6": {
+      "name": "Kit Hidropónico Jardín Inteligente",
+      "headline": "Hierbas frescas todo el año",
+      "subtitle": "Iluminación automática, auto-riego, control por app",
+      "price": "229,00 €",
+      "cta": "Empezar a Cultivar",
+      "benefits": ["Cultiva 12 plantas a la vez", "Modo vacaciones incluido", "Cápsulas semillas non-GMO"],
+      "image": "https://images.unsplash.com/photo-1585320806297-9794b3e4b1a8?w=800"
+    }
+  },
+  "footer": {
+    "product": "Producto",
+    "company": "Empresa",
+    "resources": "Recursos",
+    "legal": "Legal",
+    "rendering": "API de Renderizado",
+    "storefront": "Demo Escaparate",
+    "templates": "Biblioteca Plantillas",
+    "integrations": "Integraciones",
+    "about": "Sobre Nosotros",
+    "careers": "Empleo",
+    "blog": "Blog",
+    "docs": "Documentación",
+    "apiRef": "Referencia API",
+    "status": "Estado del Sistema",
+    "privacy": "Política de Privacidad",
+    "terms": "Términos de Servicio",
+    "cookies": "Política de Cookies",
+    "copyright": "© 2025 NexCart Render. Todos los derechos reservados."
+  }
+}
