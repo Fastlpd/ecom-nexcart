@@ -875,3 +875,294 @@
 [data-theme="editorial"][dir="rtl"] .footer-bottom {
   flex-direction: row-reverse;
 }
+
+/* ============================================
+   CATALOG SPOTLIGHT & SCROLL-LINKED MOTION
+   ============================================ */
+
+/* CSS Custom Properties for scroll-linked spotlight */
+[data-theme="editorial"] :root {
+  --spotlight-index: 0;
+  --spotlight-progress: 0;
+  --spotlight-intensity: 0;
+  --card-elevation: 0;
+  --card-glow-opacity: 0;
+  --preview-sync-opacity: 0;
+}
+
+/* Reduced motion guard - disable all transitions and transforms */
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="editorial"] .product-card,
+  [data-theme="editorial"] .product-image,
+  [data-theme="editorial"] .spotlight-ring,
+  [data-theme="editorial"] .preview-sync-bar {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  [data-theme="editorial"] .product-card::before,
+  [data-theme="editorial"] .product-card::after {
+    transition: none !important;
+  }
+}
+
+/* Spotlight active state - elevated card with glow */
+[data-theme="editorial"] .product-card[data-spotlight="active"] {
+  --card-elevation: 1;
+  --card-glow-opacity: 1;
+  border-color: var(--color-accent);
+  box-shadow:
+    var(--shadow-lg),
+    0 0 32px rgba(200, 90, 56, calc(0.3 * var(--card-glow-opacity))),
+    0 0 64px rgba(200, 90, 56, calc(0.15 * var(--card-glow-opacity)));
+  transform: translateY(calc(-8px * var(--card-elevation)));
+  z-index: 10;
+}
+
+/* Spotlight ring element for synchronized preview bar */
+[data-theme="editorial"] .spotlight-ring {
+  position: absolute;
+  inset: -2px;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--color-accent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-normal), transform var(--transition-slow);
+  box-shadow:
+    0 0 16px rgba(200, 90, 56, 0.5),
+    inset 0 0 16px rgba(200, 90, 56, 0.2);
+}
+
+[data-theme="editorial"] .product-card[data-spotlight="active"] .spotlight-ring {
+  opacity: 1;
+}
+
+/* Preview sync bar - updates when catalog item is spotlighted */
+[data-theme="editorial"] .preview-sync-bar {
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-sticky);
+  padding: var(--space-4) var(--space-6);
+  background: linear-gradient(180deg, transparent, var(--color-bg-elevated) 40%);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  opacity: 0;
+  transform: translateY(100%);
+  transition: opacity var(--transition-normal), transform var(--transition-normal);
+  pointer-events: none;
+}
+
+[data-theme="editorial"] .preview-sync-bar.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+[data-theme="editorial"] .preview-sync-content {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex: 1;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+[data-theme="editorial"] .preview-sync-image {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  box-shadow: var(--shadow-md);
+}
+
+[data-theme="editorial"] .preview-sync-info {
+  flex: 1;
+  min-width: 0;
+}
+
+[data-theme="editorial"] .preview-sync-name {
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-theme="editorial"] .preview-sync-price {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+[data-theme="editorial"] .preview-sync-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+[data-theme="editorial"] .preview-sync-btn {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+[data-theme="editorial"] .preview-sync-btn.primary {
+  color: #fff;
+  background: var(--color-accent);
+}
+
+[data-theme="editorial"] .preview-sync-btn.primary:hover {
+  background: var(--color-accent-hover);
+}
+
+[data-theme="editorial"] .preview-sync-btn.secondary {
+  color: var(--color-fg);
+  background: var(--color-bg-muted);
+  border: 1px solid var(--color-border);
+}
+
+[data-theme="editorial"] .preview-sync-btn.secondary:hover {
+  background: var(--color-border);
+}
+
+/* Variant/swatch selector styles */
+[data-theme="editorial"] .variant-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+[data-theme="editorial"] .variant-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 120px;
+}
+
+[data-theme="editorial"] .variant-label {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-fg-muted);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+}
+
+[data-theme="editorial"] .variant-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+[data-theme="editorial"] .variant-option {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-fg-muted);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+[data-theme="editorial"] .variant-option:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-fg);
+}
+
+[data-theme="editorial"] .variant-option.active {
+  color: #fff;
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+[data-theme="editorial"] .variant-option:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Swatch variants */
+[data-theme="editorial"] .swatch-option {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+[data-theme="editorial"] .swatch-option::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid var(--color-accent);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+[data-theme="editorial"] .swatch-option:hover::after,
+[data-theme="editorial"] .swatch-option.active::after {
+  opacity: 1;
+}
+
+[data-theme="editorial"] .swatch-option:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Product card in spotlight gets preview sync */
+[data-theme="editorial"] .product-card[data-spotlight="active"] .variant-selector {
+  animation: slideDown var(--transition-normal);
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scroll progress indicator */
+[data-theme="editorial"] .scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-secondary));
+  z-index: 9999;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 100ms linear;
+}
+
+/* Catalog section scroll container */
+[data-theme="editorial"] .catalog-section {
+  position: relative;
+}
+
+[data-theme="editorial"] .catalog-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--color-accent), transparent);
+  opacity: 0.2;
+  pointer-events: none;
+}

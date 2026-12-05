@@ -1087,3 +1087,295 @@
 [data-theme="campaign"][dir="rtl"] .footer-links a:hover {
   transform: translateX(-4px);
 }
+
+/* ============================================
+   CATALOG SPOTLIGHT & SCROLL-LINKED MOTION
+   ============================================ */
+
+/* CSS Custom Properties for scroll-linked spotlight */
+[data-theme="campaign"] :root {
+  --spotlight-index: 0;
+  --spotlight-progress: 0;
+  --spotlight-intensity: 0;
+  --card-elevation: 0;
+  --card-glow-opacity: 0;
+  --preview-sync-opacity: 0;
+}
+
+/* Reduced motion guard - disable all transitions and transforms */
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="campaign"] .product-card,
+  [data-theme="campaign"] .product-image,
+  [data-theme="campaign"] .spotlight-ring,
+  [data-theme="campaign"] .preview-sync-bar {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  [data-theme="campaign"] .product-card::before,
+  [data-theme="campaign"] .product-card::after {
+    transition: none !important;
+  }
+}
+
+/* Spotlight active state - elevated card with glow */
+[data-theme="campaign"] .product-card[data-spotlight="active"] {
+  --card-elevation: 1;
+  --card-glow-opacity: 1;
+  border-color: var(--color-accent);
+  box-shadow:
+    var(--shadow-lg),
+    0 0 32px rgba(255, 61, 61, calc(0.4 * var(--card-glow-opacity))),
+    0 0 64px rgba(255, 61, 61, calc(0.2 * var(--card-glow-opacity)));
+  transform: translateY(calc(-8px * var(--card-elevation)));
+  z-index: 10;
+}
+
+/* Spotlight ring element for synchronized preview bar */
+[data-theme="campaign"] .spotlight-ring {
+  position: absolute;
+  inset: -2px;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--color-accent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-normal), transform var(--transition-slow);
+  box-shadow:
+    0 0 16px rgba(255, 61, 61, 0.5),
+    inset 0 0 16px rgba(255, 61, 61, 0.2);
+}
+
+[data-theme="campaign"] .product-card[data-spotlight="active"] .spotlight-ring {
+  opacity: 1;
+}
+
+/* Preview sync bar - updates when catalog item is spotlighted */
+[data-theme="campaign"] .preview-sync-bar {
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-sticky);
+  padding: var(--space-4) var(--space-6);
+  background: linear-gradient(180deg, transparent, var(--color-bg-elevated) 40%);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  opacity: 0;
+  transform: translateY(100%);
+  transition: opacity var(--transition-normal), transform var(--transition-normal);
+  pointer-events: none;
+}
+
+[data-theme="campaign"] .preview-sync-bar.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+[data-theme="campaign"] .preview-sync-content {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex: 1;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+[data-theme="campaign"] .preview-sync-image {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  box-shadow: var(--shadow-md);
+}
+
+[data-theme="campaign"] .preview-sync-info {
+  flex: 1;
+  min-width: 0;
+}
+
+[data-theme="campaign"] .preview-sync-name {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-theme="campaign"] .preview-sync-price {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+[data-theme="campaign"] .preview-sync-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+[data-theme="campaign"] .preview-sync-btn {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+[data-theme="campaign"] .preview-sync-btn.primary {
+  color: #fff;
+  background: var(--color-accent);
+}
+
+[data-theme="campaign"] .preview-sync-btn.primary:hover {
+  background: var(--color-accent-hover);
+}
+
+[data-theme="campaign"] .preview-sync-btn.secondary {
+  color: var(--color-secondary);
+  background: var(--color-secondary-light);
+  border: 1px solid var(--color-secondary);
+}
+
+[data-theme="campaign"] .preview-sync-btn.secondary:hover {
+  background: var(--color-secondary);
+  color: #000;
+}
+
+/* Variant/swatch selector styles */
+[data-theme="campaign"] .variant-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+[data-theme="campaign"] .variant-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 120px;
+}
+
+[data-theme="campaign"] .variant-label {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-fg-muted);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+}
+
+[data-theme="campaign"] .variant-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+[data-theme="campaign"] .variant-option {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-fg-muted);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+[data-theme="campaign"] .variant-option:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-fg);
+}
+
+[data-theme="campaign"] .variant-option.active {
+  color: #fff;
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+[data-theme="campaign"] .variant-option:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Swatch variants */
+[data-theme="campaign"] .swatch-option {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+[data-theme="campaign"] .swatch-option::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid var(--color-accent);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+[data-theme="campaign"] .swatch-option:hover::after,
+[data-theme="campaign"] .swatch-option.active::after {
+  opacity: 1;
+}
+
+[data-theme="campaign"] .swatch-option:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Product card in spotlight gets preview sync */
+[data-theme="campaign"] .product-card[data-spotlight="active"] .variant-selector {
+  animation: slideDown var(--transition-normal);
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scroll progress indicator */
+[data-theme="campaign"] .scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-secondary));
+  z-index: 9999;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 100ms linear;
+}
+
+/* Catalog section scroll container */
+[data-theme="campaign"] .catalog-section {
+  position: relative;
+}
+
+[data-theme="campaign"] .catalog-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--color-accent), transparent);
+  opacity: 0.2;
+  pointer-events: none;
+}

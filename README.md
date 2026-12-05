@@ -1,47 +1,86 @@
 # NexCart Render
 
-[![CI](https://img.shields.io/badge/CI-ready-2ea44f)](https://github.com/)
+[![CI](https://img.shields.io/badge/CI-ready-2ea44f)](https://github.com/Fastlpd/ecom-nexcart)
 [![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Puppeteer](https://img.shields.io/badge/Puppeteer-24%2B-40B5A4)](https://pptr.dev/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 ## Executive Overview
 
-NexCart Render is an enterprise-ready rendering service for ecommerce creative operations. It turns product data, brand direction, and commerce assets into production-ready Pinterest imagery and short-form MP4 video through a consistent, automatable workflow.
+NexCart Render (`Fastlpd/ecom-nexcart`) is an enterprise-ready AI e-commerce creative infrastructure and rendering engine. It transforms raw product data, brand direction, and commerce assets into production-ready Pinterest imagery and short-form MP4 videos at scale.
 
-The service is designed for dependable integration with ecommerce platforms and workflow orchestrators. Browser rendering is centralized in `core/puppeteer.js`, while image and video composition remain independently testable and deployable.
+The platform includes a **public interactive storefront** served on `GET /`, featuring a multi-language switcher (English, Spanish, French, Japanese with RTL support), multiple design themes (Editorial Storefront, High-Contrast Campaign Grid, Infrastructure Blueprint), a sample catalog of realistic products, and an interactive live template previewer with frame scrubber.
 
-## Capabilities
+**New: Scroll-Linked Catalog Spotlighting** — The storefront now features active item spotlighting powered by `IntersectionObserver` and CSS custom properties (`--scroll-progress`, `--active-index`, `--spotlight-intensity`, `--card-elevation`, `--card-glow-opacity`). As users scroll through the catalog, the product card in focus smoothly elevates with a glow effect, while a synchronized preview bar updates with live product data. Variant/swatch selectors (color, size, finish) on each card keep pricing, selection state, and creative template preview in perfect sync. All motion strictly respects `@media (prefers-reduced-motion: reduce)` — no layout thrashing, no scroll hijacking, native scrolling preserved.
 
-- Render validated Pinterest images from product imagery and campaign copy.
-- Generate animated product videos with configurable dimensions, duration, frame rate, and audio.
-- Integrate Shopify product data through the shared integration boundary.
-- Support API-key protected rendering endpoints and configurable runtime timeouts.
-- Produce deterministic, automation-friendly outputs for workflow systems such as n8n.
+Browser rendering is centralized in `core/puppeteer.js`, video encoding relies on `fluent-ffmpeg`, and Shopify catalog synchronization operates through a typed Python client.
+
+## Key Capabilities
+
+- **Interactive Public Storefront (`GET /`)**: Showcase products with instant design preset switching (Editorial, Campaign, Blueprint) and multi-language i18n (`en`, `es`, `fr`, `ja` with RTL dir support).
+- **Scroll-Linked Catalog Spotlighting**: Active item detection via `IntersectionObserver` with smooth CSS custom property animations (`--scroll-progress`, `--active-index`, `--spotlight-intensity`, `--card-elevation`, `--card-glow-opacity`, `--preview-sync-opacity`). Elevation shifts, glow rings, and synchronized preview bar update as users scroll — strictly respecting `prefers-reduced-motion`.
+- **Synchronized Catalog & Creative Preview State**: Variant/swatch selectors (color, size, finish) on each product card bind to live preview form inputs. Selecting a variant or scrolling to a product auto-updates pricing, selection state, and triggers `/api/render-preview` for instant creative feedback.
+- **Live Template Previewer**: Interactive form to customize and render real-time Pinterest pin previews and inspect video frame scrubber timelines directly in the browser.
+- **Pinterest Image Rendering (`POST /render`)**: Generate high-resolution 1000×1500px pins with brand badges, headlines, benefit callouts, prices, and high-contrast product images.
+- **Short-Form Video Rendering (`POST /render-video`)**: Produce MP4 videos (TikTok, Reels, Shorts) featuring 4-scene narrative arcs, emotion-driven styling, audio track mixing, and platform-specific encoding.
+- **Shopify & Workflow Integration**: Synchronize catalog data via Python client (`integrations/shopify/`) and execute event-driven creative automation with n8n workflow orchestrations (`n8n-docker/`).
+
+## Architecture Overview
+
+For in-depth architectural diagrams, component breakdown, and data flow specifications, see [docs/architecture.md](docs/architecture.md).
+
+```
+ ┌─────────────────────────────────────────────────────────────┐
+ │                NexCart Storefront (GET /)                  │
+ │  • i18n (EN, ES, FR, JA/RTL)  • Themes (Editorial, Campaign, Blueprint) │
+ │  • IntersectionObserver Spotlight  • Variant/Swatch Sync   │
+ └──────────────────────────────┬──────────────────────────────┘
+                                │
+                                ▼
+ ┌─────────────────────────────────────────────────────────────┐
+ │                     Express HTTP Server                     │
+ │  /render (Pinterest PNG)     /render-video (Short MP4)      │
+ │  /api/render-preview (Live template preview)                │
+ └──────────────┬──────────────────────────────┬───────────────┘
+                │                              │
+                ▼                              ▼
+ ┌──────────────────────────────┐ ┌────────────────────────────┐
+ │    Centralized Puppeteer     │ │  FFmpeg Video Pipeline     │
+ │    (`core/puppeteer.js`)     │ │  (1080x1920 @ 30fps MP4)   │
+ └──────────────────────────────┘ └────────────────────────────┘
+```
 
 ## Strategic Technology Partners
 
 | Partner | Role | Value to NexCart Render |
 | --- | --- | --- |
 | [Shopify](https://www.shopify.com/) | Commerce platform | Product, catalog, and storefront data integration |
-| [Puppeteer](https://pptr.dev/) | Browser automation | Reliable HTML/CSS rendering and frame capture |
-| [Render](https://render.com/) | Cloud deployment platform | Managed hosting and production service delivery |
+| [Puppeteer](https://pptr.dev/) | Browser automation | Reliable HTML/CSS rendering and screenshot capture |
+| [Render](https://render.com/) | Cloud deployment | Managed server and containerized Chromium hosting |
+| [n8n](https://n8n.io/) | Workflow orchestration | Automated webhook-driven creative generation |
 
 ## Repository Layout
 
 ```text
 core/
-	puppeteer.js             Shared browser launch configuration
+    puppeteer.js             Shared browser launch configuration
+docs/
+    architecture.md          System architecture & component specs
 integrations/shopify/
-	client.js                Shopify API integration boundary
+    client.py                Shopify API integration (Python client)
 renderer/
-	video-renderer.js        Video validation, composition, and export
-	test/                    Renderer test suite
-server.js                  HTTP API and request orchestration
+    video-renderer.js        Video validation, composition, and export
+    test/                    Renderer test suite
+server.js                    HTTP API, storefront rendering, and routes
+storefront/
+    locales/                 i18n files (en.json, es.json, fr.json, ja.json)
+    themes/                  CSS design systems (editorial.css, campaign.css, blueprint.css)
+        ├── editorial.css    Magazine theme + spotlight/motion CSS
+        ├── campaign.css     High-contrast theme + spotlight/motion CSS
+        └── blueprint.css    Technical theme + spotlight/motion CSS
 templates/
-	pinterest-template.js    Pinterest image composition template
-data/                      Samples and generated exports
-docs/                      API, architecture, and operations documentation
+    pinterest-template.js    Pinterest image composition template
+n8n-docker/                  n8n workflow automation environment
 ```
 
 ## Getting Started
@@ -50,6 +89,7 @@ docs/                      API, architecture, and operations documentation
 
 - Node.js 22 or newer
 - npm 10 or newer
+- FFmpeg (for video rendering support)
 - A local or deployed Shopify integration when commerce data is required
 
 ### Install
@@ -61,7 +101,7 @@ npx puppeteer browsers install chrome
 
 ### Configure
 
-Create a `.env` file from the available environment examples and set the values appropriate for the target environment:
+Create a `.env` file from the available environment examples:
 
 ```dotenv
 RENDERER_PORT=3000
@@ -70,15 +110,13 @@ RENDERER_TIMEOUT_MS=120000
 PUPPETEER_EXECUTABLE_PATH=
 ```
 
-`PUPPETEER_EXECUTABLE_PATH` is optional. When it is not set, Puppeteer uses its managed browser installation.
-
 ### Run
 
 ```bash
 npm start
 ```
 
-The service exposes health endpoints at `/` and `/health`, image rendering at `/render`, and video rendering at `/render-video`.
+Visit `http://localhost:3000/` to access the interactive storefront showcase and template previewer.
 
 ### Test
 
@@ -86,48 +124,28 @@ The service exposes health endpoints at `/` and `/health`, image rendering at `/
 npm test
 ```
 
-The standard test command runs the renderer suite without requiring `NODE_PATH` or other manual module-resolution setup.
-
-## Configuration Principles
-
-Browser launch defaults are centralized in `core/puppeteer.js` so server and video rendering share the same sandbox, executable, and resource settings. Callers may provide targeted overrides such as `protocolTimeout`; default browser arguments are retained and caller arguments are appended.
-
-Production video rendering uses a four-minute fallback ceiling, while test-mode renders retain a shorter timeout for fast feedback. The `RENDERER_TIMEOUT_MS` environment variable controls the server-level timeout passed to video rendering.
+Runs the test suite across rendering engines and template builders.
 
 ## API Surface
 
-### `POST /render`
+### `GET /`
+Public Storefront Showcase with theme switcher, locale selector, product catalog grid, infrastructure cards, and interactive template previewer.
 
-Renders a Pinterest image. Requests require the configured `x-api-key` header and include `productImage` and `headline` values.
+### `POST /render`
+Renders a Pinterest pin image (PNG). Requires `x-api-key` header.
+- **Body**: `{ productImage, headline, subtitle, brand, price, cta, benefit1, benefit2, benefit3 }`
 
 ### `POST /render-video`
-
-Renders an MP4 video. Requests require the configured `x-api-key` header and accept validated product, composition, platform, duration, frame-rate, and optional audio fields.
+Renders a short-form MP4 video. Requires `x-api-key` header.
+- **Body**: `{ headline, duration, width, height, fps, test_mode, platform, audio_url }`
 
 ### `GET /health`
+Returns a health check JSON object: `{ status: "ok", service: "renderer" }`.
 
-Returns a lightweight service health response suitable for deployment probes.
+## Repository Information
 
-## GitFlow Guidelines
-
-NexCart Render uses GitFlow-style branch conventions:
-
-| Branch | Purpose |
-| --- | --- |
-| `main` | Production-ready releases only |
-| `develop` | Integration branch for the next release |
-| `feature/<name>` | New functionality and enhancements |
-| `release/<version>` | Release hardening and final verification |
-| `hotfix/<name>` | Urgent production fixes branched from `main` |
-
-Pull requests should target `develop` for normal work and `main` for approved releases or hotfixes. Keep commits focused, run `npm test` before opening a pull request, and include operational or API documentation when behavior changes.
-
-## Operational Notes
-
-- Keep API keys and Shopify credentials outside source control.
-- Use the health endpoint for deployment readiness checks.
-- Review render duration and temporary storage requirements when increasing video dimensions or duration.
-- Treat generated media under `renders/` and temporary frame data as runtime artifacts.
+- **GitHub Repository**: `Fastlpd/ecom-nexcart`
+- **Branch Strategy**: `main` for release stability, feature branches for development.
 
 ## License
 
