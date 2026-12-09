@@ -55,7 +55,7 @@ function renderStorefrontHtml(locale, theme = 'editorial') {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeHtml(t.hero.title)} — ${escapeHtml(t.hero.subtitle)}</title>
   <meta name="description" content="${escapeHtml(t.hero.description)}">
-  <link rel="stylesheet" href="${themeCss}">
+  <link rel="stylesheet" href="${themeCss}" media="print" onload="this.media='all'">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -71,6 +71,221 @@ function renderStorefrontHtml(locale, theme = 'editorial') {
     /* Skip link */
     .skip-link { position: absolute; top: -100%; left: 16px; padding: 12px 16px; background: var(--accent); color: var(--accent-fg); border-radius: 0 0 8px 8px; z-index: 10000; font-weight: 600; }
     .skip-link:focus { top: 0; }
+
+    /* ===== CRITICAL LAYOUT & TYPOGRAPHY (inlined to prevent FOUC) ===== */
+    :root {
+      --color-bg: #faf9f6;
+      --color-bg-elevated: #ffffff;
+      --color-bg-muted: #f0ede6;
+      --color-fg: #1a1816;
+      --color-fg-muted: #6b6760;
+      --color-accent: #c85a38;
+      --color-accent-hover: #b04d2f;
+      --color-border: #e0ddd5;
+      --color-border-strong: #d0ccc5;
+      --color-focus: #c85a38;
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --font-serif: 'Space Grotesk', system-ui, sans-serif;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-10: 40px;
+      --space-12: 48px;
+      --space-16: 64px;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-full: 999px;
+      --shadow-sm: 0 1px 2px rgba(26,24,22,0.05);
+      --shadow-md: 0 4px 12px rgba(26,24,22,0.08);
+      --shadow-lg: 0 12px 28px rgba(26,24,22,0.12);
+      --transition-fast: 120ms;
+      --transition-normal: 200ms;
+      --transition-slow: 350ms;
+      --text-xs: 0.75rem;
+      --text-sm: 0.875rem;
+      --text-base: 1rem;
+      --text-lg: 1.125rem;
+      --text-xl: 1.5rem;
+      --text-2xl: 2rem;
+      --text-3xl: 2.5rem;
+      --z-sticky: 100;
+      --container-max: 1280px;
+      --container-padding: 24px;
+    }
+
+    /* Container & header */
+    .container { max-width: var(--container-max); margin: 0 auto; padding: 0 var(--container-padding); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) 0; }
+    .logo { display: flex; align-items: center; gap: var(--space-3); font-family: var(--font-serif); font-size: var(--text-xl); font-weight: 700; color: var(--color-fg); }
+    .nav-list { display: flex; gap: var(--space-6); list-style: none; margin: 0; padding: 0; }
+    .nav-link { font-size: var(--text-sm); font-weight: 500; color: var(--color-fg-muted); transition: color var(--transition-fast); }
+    .nav-link:hover { color: var(--color-fg); }
+    .header-controls { display: flex; align-items: center; gap: var(--space-4); }
+    .locale-selector, .theme-selector { display: flex; gap: var(--space-2); }
+    .locale-btn, .theme-btn { padding: var(--space-1) var(--space-3); font-size: var(--text-xs); font-weight: 600; color: var(--color-fg-muted); background: transparent; border: 1px solid var(--color-border); border-radius: var(--radius-full); cursor: pointer; transition: all var(--transition-fast); }
+    .locale-btn.active, .theme-btn.active { color: #fff; background: var(--color-accent); border-color: var(--color-accent); }
+
+    /* Hero */
+    .hero { padding: var(--space-16) 0; }
+    .hero-content { max-width: 720px; }
+    .hero-title { font-family: var(--font-serif); font-size: clamp(var(--text-3xl), 5vw, 4rem); font-weight: 700; line-height: 1.1; color: var(--color-fg); margin: 0 0 var(--space-4); }
+    .hero-subtitle { font-size: var(--text-xl); color: var(--color-fg-muted); margin: 0 0 var(--space-4); }
+    .hero-description { font-size: var(--text-lg); color: var(--color-fg-muted); margin: 0 0 var(--space-6); max-width: 560px; }
+    .hero-ctas { display: flex; gap: var(--space-4); flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: var(--space-3) var(--space-6); font-size: var(--text-sm); font-weight: 600; border-radius: var(--radius-md); cursor: pointer; transition: all var(--transition-fast); border: none; }
+    .btn-primary { background: var(--color-accent); color: #fff; }
+    .btn-primary:hover { background: var(--color-accent-hover); }
+    .btn-secondary { background: var(--color-bg-muted); color: var(--color-fg); border: 1px solid var(--color-border); }
+    .btn-secondary:hover { background: var(--color-border); }
+
+    /* Section header */
+    .section-header { text-align: center; margin-bottom: var(--space-10); }
+    .section-title { font-family: var(--font-serif); font-size: var(--text-3xl); font-weight: 700; color: var(--color-fg); margin: 0 0 var(--space-2); }
+    .section-subtitle { font-size: var(--text-lg); color: var(--color-fg-muted); margin: 0; }
+
+    /* Product tabs */
+    .product-tabs { display: flex; justify-content: center; gap: var(--space-2); margin-bottom: var(--space-8); flex-wrap: wrap; }
+    .tab-btn { padding: var(--space-2) var(--space-5); font-size: var(--text-sm); font-weight: 600; color: var(--color-fg-muted); background: transparent; border: 1px solid var(--color-border); border-radius: var(--radius-full); cursor: pointer; transition: all var(--transition-fast); }
+    .tab-btn:hover { color: var(--color-fg); border-color: var(--color-border-strong); }
+    .tab-btn.active { color: #fff; background: var(--color-accent); border-color: var(--color-accent); }
+
+    /* ===== PRODUCT CARD CRITICAL STYLES ===== */
+    .catalog-section { position: relative; }
+    .scroll-progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--color-accent); transform-origin: left center; transform: scaleX(0); z-index: var(--z-sticky); pointer-events: none; }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-6); }
+    .product-card { position: relative; background: var(--color-bg-elevated); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal); }
+    .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--color-border-strong); }
+    .spotlight-ring { position: absolute; inset: -2px; border-radius: var(--radius-lg); border: 2px solid var(--color-accent); opacity: 0; pointer-events: none; transition: opacity var(--transition-normal); box-shadow: 0 0 16px rgba(200,90,56,0.5), inset 0 0 16px rgba(200,90,56,0.2); z-index: 1; }
+    .product-card[data-spotlight="active"] { border-color: var(--color-accent); box-shadow: var(--shadow-lg), 0 0 32px rgba(200,90,56,0.3), 0 0 64px rgba(200,90,56,0.15); transform: translateY(-8px); z-index: 10; }
+    .product-card[data-spotlight="active"] .spotlight-ring { opacity: 1; }
+    .product-image-wrap { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--color-bg-muted); }
+    .product-image { width: 100%; height: 100%; object-fit: cover; transition: transform var(--transition-slow); }
+    .product-card:hover .product-image { transform: scale(1.05); }
+    .product-badge { position: absolute; top: var(--space-3); left: var(--space-3); padding: var(--space-1) var(--space-2); font-size: var(--text-xs); font-weight: 700; color: #fff; background: var(--color-accent); border-radius: var(--radius-full); z-index: 2; }
+    .product-image-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(26,24,22,0.4); color: #fff; opacity: 0; transition: opacity var(--transition-normal); z-index: 2; }
+    .product-card:hover .product-image-overlay { opacity: 1; }
+    .product-card[data-spotlight="active"] .product-image-overlay { opacity: 1; }
+    .product-info { padding: var(--space-4); }
+    .product-name { font-family: var(--font-serif); font-size: var(--text-lg); font-weight: 600; color: var(--color-fg); margin: 0 0 var(--space-1); }
+    .product-price { font-family: var(--font-serif); font-size: var(--text-xl); font-weight: 700; color: var(--color-accent); margin: 0 0 var(--space-3); }
+    .product-actions { display: flex; gap: var(--space-2); }
+    .action-btn { flex: 1; padding: var(--space-2) var(--space-3); font-size: var(--text-sm); font-weight: 600; border-radius: var(--radius-md); cursor: pointer; transition: all var(--transition-fast); border: 1px solid var(--color-border); background: var(--color-bg-elevated); color: var(--color-fg); }
+    .action-btn.primary { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+    .action-btn.primary:hover { background: var(--color-accent-hover); }
+    .action-btn.secondary:hover { background: var(--color-bg-muted); }
+    .action-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+    /* Variant selector */
+    .variant-selector { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--color-border); opacity: 0; transform: translateY(-8px); transition: opacity var(--transition-normal), transform var(--transition-normal); }
+    .product-card[data-spotlight="active"] .variant-selector { opacity: 1; transform: translateY(0); }
+    .variant-group { display: flex; flex-direction: column; gap: var(--space-1); min-width: 120px; }
+    .variant-label { font-size: var(--text-xs); font-weight: 500; color: var(--color-fg-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .variant-options { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+    .variant-option { padding: var(--space-1) var(--space-3); font-size: var(--text-xs); font-weight: 500; color: var(--color-fg-muted); background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-full); cursor: pointer; transition: all var(--transition-fast); white-space: nowrap; }
+    .variant-option:hover { border-color: var(--color-border-strong); color: var(--color-fg); }
+    .variant-option.active { color: #fff; background: var(--color-accent); border-color: var(--color-accent); }
+    .variant-option:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+    .swatch-option { width: 28px; height: 28px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; transition: transform var(--transition-fast), box-shadow var(--transition-fast); position: relative; }
+    .swatch-option::after { content: ''; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--color-accent); opacity: 0; transition: opacity var(--transition-fast); }
+    .swatch-option:hover::after, .swatch-option.active::after { opacity: 1; }
+    .swatch-option:hover { transform: scale(1.15); box-shadow: 0 0 0 3px rgba(200,90,56,0.3); }
+    .swatch-option:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+    /* ===== SCRUBBER CRITICAL STYLES ===== */
+    .scrubber-timeline { position: relative; height: 48px; border-radius: var(--radius-lg); background: var(--color-bg-muted); border: 1px solid var(--color-border); cursor: pointer; }
+    .scrubber-track { position: absolute; inset: 4px; border-radius: calc(var(--radius-lg) - 4px); background: var(--color-bg); }
+    .scrubber-fill { position: absolute; top: 4px; left: 4px; bottom: 4px; border-radius: calc(var(--radius-lg) - 4px); background: var(--color-accent); transition: width 60ms cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    .scrubber-handle { position: absolute; top: 50%; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%; background: #fff; border: 3px solid var(--color-accent); box-shadow: 0 2px 8px rgba(26,24,22,0.2); transform: translateX(-50%); transition: transform 60ms cubic-bezier(0.25, 0.46, 0.45, 0.94); z-index: 2; }
+    .scrubber-handle:hover { box-shadow: 0 4px 16px rgba(200,90,56,0.4); transform: translateX(-50%) scale(1.15); }
+    .scrubber-markers { position: absolute; inset: 0; display: flex; justify-content: space-between; padding: 0 var(--space-4); pointer-events: none; }
+    .scrubber-marker { width: 2px; height: 16px; margin-top: 8px; background: var(--color-border-strong); border-radius: 1px; }
+    .frame-counter, .time-display { display: flex; align-items: center; gap: var(--space-2); font-family: var(--font-serif); font-size: var(--text-sm); font-weight: 600; color: var(--color-fg); }
+    .frame-preview { min-height: 60px; background: var(--color-bg-muted); border: 1px solid var(--color-border); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: var(--color-fg-muted); }
+
+    /* ===== PREVIEW SYNC BAR ===== */
+    .preview-sync-bar { position: sticky; bottom: 0; left: 0; right: 0; z-index: var(--z-sticky); padding: var(--space-4) var(--space-6); background: linear-gradient(180deg, transparent, var(--color-bg-elevated) 40%); border-top: 1px solid var(--color-border); display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); opacity: 0; transform: translateY(100%); transition: opacity var(--transition-normal), transform var(--transition-normal) cubic-bezier(0.25, 0.46, 0.45, 0.94); pointer-events: none; }
+    .preview-sync-bar.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .preview-sync-content { display: flex; align-items: center; gap: var(--space-4); flex: 1; max-width: 800px; margin: 0 auto; }
+    .preview-sync-image { width: 64px; height: 64px; border-radius: var(--radius-md); object-fit: cover; box-shadow: var(--shadow-md); }
+    .preview-sync-name { font-family: var(--font-serif); font-size: var(--text-lg); font-weight: 600; color: var(--color-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .preview-sync-price { font-family: var(--font-serif); font-size: var(--text-xl); font-weight: 600; color: var(--color-accent); }
+    .preview-sync-btn { padding: var(--space-2) var(--space-4); font-size: var(--text-sm); font-weight: 600; border-radius: var(--radius-md); cursor: pointer; transition: all var(--transition-fast); }
+    .preview-sync-btn.primary { color: #fff; background: var(--color-accent); }
+    .preview-sync-btn.primary:hover { background: var(--color-accent-hover); }
+    .preview-sync-btn.secondary { color: var(--color-fg); background: var(--color-bg-muted); border: 1px solid var(--color-border); }
+    .preview-sync-btn.secondary:hover { background: var(--color-border); }
+
+    /* ===== PREVIEWER FORM ===== */
+    .previewer-form .control-group { opacity: 0; transform: translateY(12px); animation: fadeInUp var(--transition-normal) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+    .previewer-form .control-group:nth-child(1) { animation-delay: 0ms; }
+    .previewer-form .control-group:nth-child(2) { animation-delay: 40ms; }
+    .previewer-form .control-group:nth-child(3) { animation-delay: 80ms; }
+    .previewer-form .control-group:nth-child(4) { animation-delay: 120ms; }
+    .previewer-form .control-group:nth-child(5) { animation-delay: 160ms; }
+    .previewer-form .control-group:nth-child(6) { animation-delay: 200ms; }
+    .previewer-form .control-group:nth-child(7) { animation-delay: 240ms; }
+    .previewer-form .control-group:nth-child(8) { animation-delay: 280ms; }
+    .previewer-form .control-group:nth-child(9) { animation-delay: 320ms; }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .benefits-row .control-group[style*="display: none"] { animation: collapseOut var(--transition-fast) forwards; }
+    @keyframes collapseOut { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-8px); } }
+    .pin-preview-container { transition: opacity var(--transition-fast); }
+    .pin-preview-container.updating { opacity: 0.5; }
+
+    /* ===== REDUCED MOTION GUARD ===== */
+    @media (prefers-reduced-motion: reduce) {
+      .product-card, .product-image, .spotlight-ring, .preview-sync-bar, .product-image-overlay,
+      .variant-selector, .variant-option, .swatch-option, .scrubber-handle, .scrubber-fill,
+      .previewer-form .control-group, .pin-preview-container, .benefits-row .control-group {
+        transition: none !important;
+        animation: none !important;
+        transform: none !important;
+      }
+      .product-card::before, .product-card::after { transition: none !important; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* ===== ENTRANCE ANIMATION (triggered by IntersectionObserver) ===== */
+    @keyframes cardEntrance { from { opacity: 0; transform: translateY(24px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .product-card { animation: cardEntrance var(--transition-slow) cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards; }
+    .product-card.visible { animation-play-state: running; }
+    .product-card:not(.visible) { animation-play-state: paused; opacity: 0; }
+    .product-card:nth-child(1) { animation-delay: 0ms; }
+    .product-card:nth-child(2) { animation-delay: 60ms; }
+    .product-card:nth-child(3) { animation-delay: 120ms; }
+    .product-card:nth-child(4) { animation-delay: 180ms; }
+    .product-card:nth-child(5) { animation-delay: 240ms; }
+    .product-card:nth-child(6) { animation-delay: 300ms; }
+
+    /* ===== TAB SWITCH ANIMATION ===== */
+    .tab-btn { position: relative; overflow: hidden; }
+    .tab-btn::before { content: ''; position: absolute; inset: 0; background: var(--color-accent); transform: scaleX(0); transform-origin: right; transition: transform var(--transition-normal) cubic-bezier(0.25, 0.46, 0.45, 0.94); z-index: -1; }
+    .tab-btn.active::before { transform: scaleX(1); transform-origin: left; }
+    .tab-btn span { position: relative; z-index: 1; transition: color var(--transition-fast); }
+    .tab-btn.active span { color: #fff; }
+
+    /* ===== VARIANT SELECTION FEEDBACK ===== */
+    .variant-option, .swatch-option { position: relative; }
+    .variant-option:active, .swatch-option:active { transform: scale(0.95); }
+    .variant-option.active { animation: variantSelect 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    .swatch-option.active { animation: variantSelect 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    @keyframes variantSelect { 0% { transform: scale(1); } 50% { transform: scale(1.15); box-shadow: 0 0 16px rgba(200,90,56,0.5); } 100% { transform: scale(1); } }
+
+    /* ===== SPOTLIGHT TRANSITION ===== */
+    .product-card { transition: transform var(--transition-normal) cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow var(--transition-normal) cubic-bezier(0.25, 0.46, 0.45, 0.94), border-color var(--transition-normal) cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    .spotlight-ring { transition: opacity var(--transition-normal) cubic-bezier(0.25, 0.46, 0.45, 0.94), transform var(--transition-slow) cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    .variant-selector { transition: opacity var(--transition-normal) cubic-bezier(0.25, 0.46, 0.45, 0.94), transform var(--transition-normal) cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+
+    /* ===== SCRUBBER DRAG SMOOTHNESS ===== */
+    .scrubber-timeline.dragging .scrubber-fill,
+    .scrubber-timeline.dragging .scrubber-handle { transition: none !important; }
+    .scrubber-timeline:not(.dragging) .scrubber-fill,
+    .scrubber-timeline:not(.dragging) .scrubber-handle { transition: width 60ms cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 60ms cubic-bezier(0.25, 0.46, 0.45, 0.94); }
   </style>
 </head>
 <body>
@@ -137,8 +352,14 @@ function renderStorefrontHtml(locale, theme = 'editorial') {
               <article class="product-card" data-product-index="${i}" data-spotlight="inactive" role="listitem">
                 <div class="spotlight-ring" aria-hidden="true"></div>
                 <div class="product-image-wrap">
-                  <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy">
+                  <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800';">
                   ${p.price && t.storefront.sale ? `<span class="product-badge">${escapeHtml(t.storefront.sale)}</span>` : ''}
+                  <button class="product-image-overlay" data-action="load-preview" data-product-index="${i}" aria-label="${escapeHtml(t.templates.controls.render)}: ${escapeHtml(p.name)}" hidden>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                      <span class="overlay-text">${escapeHtml(t.templates.controls.render)}</span>
+                    </svg>
+                  </button>
                 </div>
                 <div class="product-info">
                   <h3 class="product-name">${escapeHtml(p.name)}</h3>
@@ -150,6 +371,7 @@ function renderStorefrontHtml(locale, theme = 'editorial') {
                   <div class="product-actions">
                     <button class="btn btn-primary btn-sm" data-action="quick-view">${escapeHtml(t.storefront.quickView)}</button>
                     <button class="btn btn-secondary btn-sm" data-action="add-cart">${escapeHtml(t.storefront.addToCart)}</button>
+                    <button class="btn btn-outline btn-sm" data-action="load-preview" data-product-index="${i}">${escapeHtml(t.templates.controls.render)}</button>
                   </div>
                   <div class="variant-selector" data-product-index="${i}" hidden>
                     <div class="variant-group">
@@ -445,9 +667,27 @@ function renderStorefrontHtml(locale, theme = 'editorial') {
     const tabButtons = document.querySelectorAll('.tab-btn');
     const productGrid = document.querySelector('.product-grid');
     tabButtons.forEach(btn => {
+      // Ensure tab buttons have spans for the animation effect
+      if (!btn.querySelector('span')) {
+        const text = btn.textContent;
+        btn.innerHTML = `<span>${text}</span>`;
+      }
+
       btn.addEventListener('click', () => {
-        tabButtons.forEach(b => { b.classList.toggle('active', b === btn); b.setAttribute('aria-selected', b === btn); });
-        // In a real app, this would filter products
+        if (btn.classList.contains('active')) return;
+
+        tabButtons.forEach(b => {
+          b.classList.toggle('active', b === btn);
+          b.setAttribute('aria-selected', b === btn);
+        });
+
+        // Simple stagger reveal for filtered products
+        productCards.forEach((card, i) => {
+          card.classList.remove('visible');
+          setTimeout(() => {
+            card.classList.add('visible');
+          }, i * 40);
+        });
       });
     });
 
@@ -488,6 +728,7 @@ function renderStorefrontHtml(locale, theme = 'editorial') {
     renderPreviewBtn.addEventListener('click', async () => {
       renderPreviewBtn.disabled = true;
       renderPreviewBtn.textContent = 'Rendering...';
+      pinPreviewContainer.classList.add('updating');
 
       const data = {
         headline: document.getElementById('headline').value,
@@ -526,6 +767,7 @@ function renderStorefrontHtml(locale, theme = 'editorial') {
       } finally {
         renderPreviewBtn.disabled = false;
         renderPreviewBtn.textContent = '${escapeHtml(t.templates.controls.render)}';
+        pinPreviewContainer.classList.remove('updating');
       }
     });
 
@@ -538,13 +780,26 @@ function renderStorefrontHtml(locale, theme = 'editorial') {
     const currentTimeEl = document.getElementById('current-time');
     const totalTimeEl = document.getElementById('total-time');
     const framePreview = document.getElementById('frame-preview');
+    const videoDurationInput = document.getElementById('video-duration');
+    const videoFpsInput = document.getElementById('video-fps');
 
     let totalFrames = 120;
     let fps = 30;
     let isDragging = false;
+    let animationFrameId = null;
 
-    function updateScrubber(frame) {
+    function updateScrubber(frame, animate = true) {
+      frame = Math.max(1, Math.min(totalFrames, frame));
       const progress = (frame - 1) / (totalFrames - 1);
+
+      if (animate && !prefersReducedMotion && !isDragging) {
+        scrubberFill.style.transition = 'width 60ms cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+        scrubberHandle.style.transition = 'left 60ms cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+      } else {
+        scrubberFill.style.transition = 'none';
+        scrubberHandle.style.transition = 'none';
+      }
+
       scrubberFill.style.width = (progress * 100) + '%';
       scrubberHandle.style.left = (progress * 100) + '%';
       currentFrameEl.textContent = frame;
@@ -553,33 +808,121 @@ function renderStorefrontHtml(locale, theme = 'editorial') {
       framePreview.innerHTML = '<div class="frame-placeholder">Frame ' + frame + ' of ' + totalFrames + '</div>';
     }
 
+    function updateTotalFrames() {
+      const duration = parseFloat(videoDurationInput?.value) || 15;
+      fps = parseFloat(videoFpsInput?.value) || 30;
+      totalFrames = Math.round(duration * fps);
+      totalFramesEl.textContent = totalFrames;
+      totalTimeEl.textContent = (totalFrames / fps).toFixed(2);
+      // Clamp current frame if it exceeds new total
+      const currentFrame = parseInt(currentFrameEl.textContent);
+      if (currentFrame > totalFrames) {
+        updateScrubber(totalFrames);
+      }
+    }
+
     if (scrubberTimeline) {
+      // Pointer drag with smooth interpolation using requestAnimationFrame
+      let dragTargetFrame = 1;
+
+      function renderDragFrame() {
+        if (!isDragging) return;
+        updateScrubber(dragTargetFrame, false);
+        animationFrameId = requestAnimationFrame(renderDragFrame);
+      }
+
       scrubberTimeline.addEventListener('mousedown', (e) => {
         isDragging = true;
-        updateScrubberFromEvent(e);
+        scrubberTimeline.classList.add('dragging');
+        scrubberTimeline.style.cursor = 'grabbing';
+        const rect = scrubberTimeline.getBoundingClientRect();
+        const progress = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        dragTargetFrame = Math.round(1 + progress * (totalFrames - 1));
+        if (animationFrameId) cancelAnimationFrame(animationFrameId);
+        animationFrameId = requestAnimationFrame(renderDragFrame);
       });
+
       document.addEventListener('mousemove', (e) => {
-        if (isDragging) updateScrubberFromEvent(e);
+        if (!isDragging) return;
+        const rect = scrubberTimeline.getBoundingClientRect();
+        const progress = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        dragTargetFrame = Math.round(1 + progress * (totalFrames - 1));
       });
-      document.addEventListener('mouseup', () => { isDragging = false; });
+
+      document.addEventListener('mouseup', () => {
+        if (isDragging) {
+          isDragging = false;
+          scrubberTimeline.classList.remove('dragging');
+          scrubberTimeline.style.cursor = '';
+          if (animationFrameId) cancelAnimationFrame(animationFrameId);
+          updateScrubber(dragTargetFrame, true);
+        }
+      });
+
+      // Touch support for mobile
+      scrubberTimeline.addEventListener('touchstart', (e) => {
+        isDragging = true;
+        scrubberTimeline.classList.add('dragging');
+        const touch = e.touches[0];
+        const rect = scrubberTimeline.getBoundingClientRect();
+        const progress = Math.max(0, Math.min(1, (touch.clientX - rect.left) / rect.width));
+        dragTargetFrame = Math.round(1 + progress * (totalFrames - 1));
+        if (animationFrameId) cancelAnimationFrame(animationFrameId);
+        animationFrameId = requestAnimationFrame(renderDragFrame);
+      }, { passive: true });
+
+      document.addEventListener('touchmove', (e) => {
+        if (!isDragging) return;
+        const touch = e.touches[0];
+        const rect = scrubberTimeline.getBoundingClientRect();
+        const progress = Math.max(0, Math.min(1, (touch.clientX - rect.left) / rect.width));
+        dragTargetFrame = Math.round(1 + progress * (totalFrames - 1));
+      }, { passive: true });
+
+      document.addEventListener('touchend', () => {
+        if (isDragging) {
+          isDragging = false;
+          scrubberTimeline.classList.remove('dragging');
+          if (animationFrameId) cancelAnimationFrame(animationFrameId);
+          updateScrubber(dragTargetFrame, true);
+        }
+      });
+
+      // Keyboard stepping
       scrubberTimeline.addEventListener('keydown', (e) => {
         let frame = parseInt(currentFrameEl.textContent);
-        if (e.key === 'ArrowRight') frame = Math.min(frame + 1, totalFrames);
-        else if (e.key === 'ArrowLeft') frame = Math.max(frame - 1, 1);
+        const step = e.shiftKey ? 10 : 1; // Shift for larger steps
+
+        if (e.key === 'ArrowRight') frame = Math.min(frame + step, totalFrames);
+        else if (e.key === 'ArrowLeft') frame = Math.max(frame - step, 1);
         else if (e.key === 'Home') frame = 1;
         else if (e.key === 'End') frame = totalFrames;
+        else if (e.key === 'PageUp') frame = Math.min(frame + 10, totalFrames);
+        else if (e.key === 'PageDown') frame = Math.max(frame - 10, 1);
         else return;
+
         e.preventDefault();
-        updateScrubber(frame);
+        updateScrubber(frame, true);
+      });
+
+      // Click on timeline to jump
+      scrubberTimeline.addEventListener('click', (e) => {
+        if (e.target === scrubberTimeline || e.target === scrubberFill || e.target === scrubberTrack || e.target === scrubberMarkers) {
+          updateScrubberFromEvent(e);
+        }
       });
     }
 
-    function updateScrubberFromEvent(e) {
+    function updateScrubberFromEvent(e, animate = true) {
       const rect = scrubberTimeline.getBoundingClientRect();
       const progress = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
       const frame = Math.round(1 + progress * (totalFrames - 1));
-      updateScrubber(frame);
+      updateScrubber(frame, animate);
     }
+
+    // Listen for duration/fps changes
+    videoDurationInput?.addEventListener('change', updateTotalFrames);
+    videoFpsInput?.addEventListener('change', updateTotalFrames);
 
     // Initialize
     totalFramesEl.textContent = totalFrames;
@@ -670,7 +1013,18 @@ function renderStorefrontHtml(locale, theme = 'editorial') {
       }
     }
 
-    // IntersectionObserver callback
+    // IntersectionObserver for card reveal entrance & active spotlight detection
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { root: null, rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
+
+    productCards.forEach(card => revealObserver.observe(card));
+
+    // IntersectionObserver callback for active spotlight item detection
     const observer = new IntersectionObserver((entries) => {
       if (isScrolling) return;
 
@@ -684,7 +1038,7 @@ function renderStorefrontHtml(locale, theme = 'editorial') {
       });
     }, observerOptions);
 
-    // Observe all product cards
+    // Observe all product cards for spotlighting
     productCards.forEach(card => observer.observe(card));
 
     // Scroll progress indicator
@@ -766,6 +1120,69 @@ function renderStorefrontHtml(locale, theme = 'editorial') {
         // If this is the active product, update preview
         if (productIndex === activeProductIndex) {
           updatePreviewFromVariant();
+        }
+      });
+    });
+
+    // Load into Previewer action - populates form from product catalog data
+    function loadProductIntoPreviewer(productIndex) {
+      if (productIndex < 0 || productIndex >= products.length) return;
+
+      const product = products[productIndex];
+      if (!product) return;
+
+      // Update active product for spotlight
+      updateActiveProduct(productIndex);
+
+      // Populate all 7+ form fields
+      document.getElementById('headline').value = product.headline || '';
+      document.getElementById('subtitle').value = product.subtitle || '';
+      document.getElementById('brand').value = product.name.split(' ')[0] || '';
+      document.getElementById('price').value = product.price || '';
+      document.getElementById('cta').value = product.cta || '';
+      document.getElementById('productImage').value = product.image || '';
+
+      // Benefits 1-3 with empty slots hidden
+      const benefitInputs = [
+        document.getElementById('benefit1'),
+        document.getElementById('benefit2'),
+        document.getElementById('benefit3')
+      ];
+
+      benefitInputs.forEach((input, idx) => {
+        const value = product.benefits?.[idx] || '';
+        input.value = value;
+        const formGroup = input.closest('.control-group');
+        if (formGroup) {
+          formGroup.style.display = value ? '' : 'none';
+          // Force reflow for animation
+          formGroup.style.animation = 'none';
+          formGroup.offsetHeight;
+          formGroup.style.animation = '';
+        }
+      });
+
+      // Smoothly scroll and focus to Template Previewer
+      const templatesSection = document.getElementById('templates');
+      if (templatesSection) {
+        templatesSection.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+
+        // Focus the render button after scroll
+        setTimeout(() => {
+          renderPreviewBtn.focus();
+          renderPreviewBtn.classList.add('pulse'); // Visual feedback
+          renderPreviewBtn.click();
+          setTimeout(() => renderPreviewBtn.classList.remove('pulse'), 1000);
+        }, 800);
+      }
+    }
+
+    // Attach load preview handlers to all buttons
+    document.querySelectorAll('[data-action="load-preview"]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const productIndex = parseInt(btn.dataset.productIndex, 10);
+        if (!isNaN(productIndex)) {
+          loadProductIntoPreviewer(productIndex);
         }
       });
     });
