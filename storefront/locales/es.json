@@ -29,6 +29,22 @@
     "priceFrom": "Desde",
     "sale": "Oferta"
   },
+  "story": {
+    "title": "La Historia de NexCart",
+    "subtitle": "De un solo pin a un sistema operativo creativo",
+    "paragraphs": [
+      "NexCart comenzó como una herramienta interna en una marca DTC ahogada en cuellos de botella creativos. Cada lanzamiento de producto significaba días de redimensionamiento manual de imágenes, ajustes de copy y formateo específico de plataforma — un ciclo que quemaba presupuestos y retrasaba campañas.",
+      "El equipo fundador se preguntó: ¿qué pasaría si los datos de producto fluyeran directamente a creativos listos para plataforma, sin manos humanas tocando cada píxel? El primer prototipo renderizó un solo pin de Pinterest desde un payload JSON. Funcionó. Luego vino el video. Luego la sincronía con Shopify. Luego la orquestación de flujos de trabajo.",
+      "Hoy, NexCart Render impulsa miles de pipelines creativos automatizados para comerciantes, agencias y plataformas. La misma API que renderiza un pin puede renderizar diez mil — cada uno con consistencia de marca, conciencia de locale y optimización de plataforma integrada.",
+      "NexCartia es el siguiente capítulo: una tienda viva que demuestra las capacidades de la plataforma en tiempo real. Cada tarjeta de producto que ves se renderiza desde datos estructurados. Cada cambio de variante actualiza la vista previa al instante. Cada cambio de tema rediseña toda la experiencia sin recargar la página. Esto no es una demo — es el producto comiendo su propio dog food."
+    ],
+    "stats": [
+      { "label": "Pines Renderizados", "value": "2.4M+" },
+      { "label": "Minutos de Video", "value": "180K+" },
+      { "label": "Marcas Atendidas", "value": "1,200+" },
+      { "label": "Tiempo Promedio de Render", "value": "1.2s" }
+    ]
+  },
   "infrastructure": {
     "title": "Infraestructura de Renderizado",
     "subtitle": "Pipelines de grado empresarial para automatización creativa",

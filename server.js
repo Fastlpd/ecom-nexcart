@@ -670,7 +670,7 @@ function renderStorefrontHtml(locale, theme = 'editorial') {
       // Ensure tab buttons have spans for the animation effect
       if (!btn.querySelector('span')) {
         const text = btn.textContent;
-        btn.innerHTML = `<span>${text}</span>`;
+        btn.innerHTML = '<span>' + text + '</span>';
       }
 
       btn.addEventListener('click', () => {

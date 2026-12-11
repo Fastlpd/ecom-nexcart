@@ -1,14 +1,16 @@
 {
-  "name": "pinterest-renderer",
+  "name": "nexcartia-ecommerce-os",
   "version": "1.0.0",
   "private": true,
-  "description": "Local Pinterest image-rendering service for AI Ecommerce OS",
+  "description": "Nexcartia E-Commerce OS — High-performance storefront with Cast & Render scroll motion, Shopify merge architecture, and multi-theme design system",
   "main": "server.js",
+  "type": "commonjs",
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
     "build": "npm install && npx puppeteer browsers install chrome",
-    "test": "node --test renderer/test/**/*.test.js"
+    "test": "node --test renderer/test/**/*.test.js",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "dotenv": "^16.4.7",
@@ -16,6 +18,14 @@
     "ffmpeg-static": "^2.0.0",
     "ffprobe-static": "^3.1.0",
     "fluent-ffmpeg": "^2.0.0",
-    "puppeteer": "^24.15.0"
+    "puppeteer": "^24.15.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "typescript": "^5.3.3"
   }
 }

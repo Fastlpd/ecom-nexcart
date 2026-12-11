@@ -29,6 +29,22 @@
     "priceFrom": "From",
     "sale": "Sale"
   },
+  "story": {
+    "title": "The NexCart Story",
+    "subtitle": "From a single pin to a creative operating system",
+    "paragraphs": [
+      "NexCart began as an internal tool at a DTC brand drowning in creative bottlenecks. Every product launch meant days of manual image resizing, copy tweaking, and platform-specific formatting — a cycle that burned budgets and delayed campaigns.",
+      "The founding team asked: what if product data could flow directly into platform-ready creative, without human hands touching every pixel? The first prototype rendered a single Pinterest pin from a JSON payload. It worked. Then came video. Then Shopify sync. Then workflow orchestration.",
+      "Today, NexCart Render powers thousands of automated creative pipelines for merchants, agencies, and platforms. The same API that renders one pin can render ten thousand — each with brand consistency, locale awareness, and platform optimization baked in.",
+      "NexCartia is the next chapter: a living storefront that demonstrates the platform's capabilities in real time. Every product card you see is rendered from structured data. Every variant switch updates the preview instantly. Every theme swap re-skins the entire experience without a page reload. This isn't a demo — it's the product eating its own dog food."
+    ],
+    "stats": [
+      { "label": "Pins Rendered", "value": "2.4M+" },
+      { "label": "Video Minutes", "value": "180K+" },
+      { "label": "Brands Served", "value": "1,200+" },
+      { "label": "Avg. Render Time", "value": "1.2s" }
+    ]
+  },
   "infrastructure": {
     "title": "Rendering Infrastructure",
     "subtitle": "Enterprise-grade pipelines for creative automation",
@@ -96,7 +112,20 @@
       "price": "$89.00",
       "cta": "Shop Collection",
       "benefits": ["Food-safe glaze", "Dishwasher safe", "Artisan crafted"],
-      "image": "https://images.unsplash.com/photo-1583496661160-4b5b5b5b5b5b?w=800"
+      "image": "https://images.unsplash.com/photo-1583496661160-4b5b5b5b5b5b?w=800",
+      "variants": {
+        "color": [
+          { "id": "warm-white", "label": "Warm White", "swatch": "#F5F0EB", "image": "https://images.unsplash.com/photo-1583496661160-4b5b5b5b5b5b?w=800" },
+          { "id": "sage", "label": "Sage Green", "swatch": "#8A9A8B", "image": "https://images.unsplash.com/photo-1583496661160-4b5b5b5b5b5b?w=800" },
+          { "id": "terracotta", "label": "Terracotta", "swatch": "#C96A4A", "image": "https://images.unsplash.com/photo-1583496661160-4b5b5b5b5b5b?w=800" },
+          { "id": "charcoal", "label": "Charcoal", "swatch": "#36454F", "image": "https://images.unsplash.com/photo-1583496661160-4b5b5b5b5b5b?w=800" }
+        ],
+        "size": [
+          { "id": "small", "label": "Small (6\")", "priceDelta": 0 },
+          { "id": "medium", "label": "Medium (10\")", "priceDelta": 15 },
+          { "id": "large", "label": "Large (14\")", "priceDelta": 35 }
+        ]
+      }
     },
     "sample2": {
       "name": "Organic Cotton Weighted Blanket",
@@ -105,7 +134,21 @@
       "price": "$149.00",
       "cta": "Get Better Sleep",
       "benefits": ["GOTS certified organic", "Glass bead filling", "Machine washable"],
-      "image": "https://images.unsplash.com/photo-1584103375221-1d3c5b5b5b5b?w=800"
+      "image": "https://images.unsplash.com/photo-1584103375221-1d3c5b5b5b5b?w=800",
+      "variants": {
+        "color": [
+          { "id": "natural", "label": "Natural", "swatch": "#E8E4DD", "image": "https://images.unsplash.com/photo-1584103375221-1d3c5b5b5b5b?w=800" },
+          { "id": "dusty-blue", "label": "Dusty Blue", "swatch": "#7A9CC6", "image": "https://images.unsplash.com/photo-1584103375221-1d3c5b5b5b5b?w=800" },
+          { "id": "blush", "label": "Blush Pink", "swatch": "#D4A5A5", "image": "https://images.unsplash.com/photo-1584103375221-1d3c5b5b5b5b?w=800" },
+          { "id": "graphite", "label": "Graphite", "swatch": "#4A4A4A", "image": "https://images.unsplash.com/photo-1584103375221-1d3c5b5b5b5b?w=800" }
+        ],
+        "weight": [
+          { "id": "10lb", "label": "10 lb", "priceDelta": -20 },
+          { "id": "15lb", "label": "15 lb", "priceDelta": 0 },
+          { "id": "20lb", "label": "20 lb", "priceDelta": 25 },
+          { "id": "25lb", "label": "25 lb", "priceDelta": 50 }
+        ]
+      }
     },
     "sample3": {
       "name": "Modular Desk Organizer System",
@@ -114,7 +157,21 @@
       "price": "$67.00",
       "cta": "Build Yours",
       "benefits": ["Aircraft aluminum", "Strong neodymium magnets", "Lifetime warranty"],
-      "image": "https://images.unsplash.com/photo-1593642634315-48f5414c3ad9?w=800"
+      "image": "https://images.unsplash.com/photo-1593642634315-48f5414c3ad9?w=800",
+      "variants": {
+        "finish": [
+          { "id": "anodized-silver", "label": "Anodized Silver", "swatch": "#C0C0C0", "image": "https://images.unsplash.com/photo-1593642634315-48f5414c3ad9?w=800" },
+          { "id": "space-gray", "label": "Space Gray", "swatch": "#5A5A5A", "image": "https://images.unsplash.com/photo-1593642634315-48f5414c3ad9?w=800" },
+          { "id": "matte-black", "label": "Matte Black", "swatch": "#1A1A1A", "image": "https://images.unsplash.com/photo-1593642634315-48f5414c3ad9?w=800" },
+          { "id": "rose-gold", "label": "Rose Gold", "swatch": "#B76E79", "image": "https://images.unsplash.com/photo-1593642634315-48f5414c3ad9?w=800" }
+        ],
+        "configuration": [
+          { "id": "starter-3", "label": "Starter (3 modules)", "priceDelta": -20 },
+          { "id": "standard-5", "label": "Standard (5 modules)", "priceDelta": 0 },
+          { "id": "pro-8", "label": "Pro (8 modules)", "priceDelta": 45 },
+          { "id": "studio-12", "label": "Studio (12 modules)", "priceDelta": 95 }
+        ]
+      }
     },
     "sample4": {
       "name": "Artisan Pour-Over Coffee Kit",
@@ -123,7 +180,20 @@
       "price": "$124.00",
       "cta": "Brew Better",
       "benefits": ["Barista-tested design", "Borosilicate glass", "Includes 50 filters"],
-      "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800"
+      "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800",
+      "variants": {
+        "color": [
+          { "id": "matte-white", "label": "Matte White", "swatch": "#F8F8F8", "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800" },
+          { "id": "matte-black", "label": "Matte Black", "swatch": "#2D2D2D", "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800" },
+          { "id": "terracotta", "label": "Terracotta", "swatch": "#C96A4A", "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800" },
+          { "id": "sage-green", "label": "Sage Green", "swatch": "#7A8F7A", "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800" }
+        ],
+        "bundle": [
+          { "id": "essential", "label": "Essential (dripper + carafe)", "priceDelta": -30 },
+          { "id": "complete", "label": "Complete Kit (dripper + carafe + scale + 50 filters)", "priceDelta": 0 },
+          { "id": "pro", "label": "Pro (complete + gooseneck kettle + 100 filters)", "priceDelta": 65 }
+        ]
+      }
     },
     "sample5": {
       "name": "Recycled Cashmere Throw",
@@ -132,7 +202,20 @@
       "price": "$195.00",
       "cta": "Feel the Difference",
       "benefits": ["100% recycled cashmere", "Carbon neutral shipping", "Heirloom quality"],
-      "image": "https://images.unsplash.com/photo-1603491013675-2b5b5b5b5b5b?w=800"
+      "image": "https://images.unsplash.com/photo-1603491013675-2b5b5b5b5b5b?w=800",
+      "variants": {
+        "color": [
+          { "id": "oatmeal", "label": "Oatmeal", "swatch": "#D4C9BE", "image": "https://images.unsplash.com/photo-1603491013675-2b5b5b5b5b5b?w=800" },
+          { "id": "slate", "label": "Slate", "swatch": "#6B7B8D", "image": "https://images.unsplash.com/photo-1603491013675-2b5b5b5b5b5b?w=800" },
+          { "id": "forest", "label": "Forest Green", "swatch": "#3D5A4A", "image": "https://images.unsplash.com/photo-1603491013675-2b5b5b5b5b5b?w=800" },
+          { "id": "rust", "label": "Rust", "swatch": "#B55A3C", "image": "https://images.unsplash.com/photo-1603491013675-2b5b5b5b5b5b?w=800" }
+        ],
+        "size": [
+          { "id": "throw", "label": "Throw (50\"x70\")", "priceDelta": 0 },
+          { "id": "queen", "label": "Queen (90\"x90\")", "priceDelta": 85 },
+          { "id": "king", "label": "King (108\"x90\")", "priceDelta": 145 }
+        ]
+      }
     },
     "sample6": {
       "name": "Smart Garden Hydroponic Kit",
@@ -141,7 +224,21 @@
       "price": "$229.00",
       "cta": "Start Growing",
       "benefits": ["Grows 12 plants at once", "Vacation mode included", "Non-GMO seed pods"],
-      "image": "https://images.unsplash.com/photo-1585320806297-9794b3e4b1a8?w=800"
+      "image": "https://images.unsplash.com/photo-1585320806297-9794b3e4b1a8?w=800",
+      "variants": {
+        "finish": [
+          { "id": "white-oak", "label": "White Oak", "swatch": "#E8DFD4", "image": "https://images.unsplash.com/photo-1585320806297-9794b3e4b1a8?w=800" },
+          { "id": "walnut", "label": "Walnut", "swatch": "#5C3A2D", "image": "https://images.unsplash.com/photo-1585320806297-9794b3e4b1a8?w=800" },
+          { "id": "matte-white", "label": "Matte White", "swatch": "#F5F5F5", "image": "https://images.unsplash.com/photo-1585320806297-9794b3e4b1a8?w=800" },
+          { "id": "matte-black", "label": "Matte Black", "swatch": "#242424", "image": "https://images.unsplash.com/photo-1585320806297-9794b3e4b1a8?w=800" }
+        ],
+        "seedPods": [
+          { "id": "herbs-12", "label": "Herb Variety (12 pods)", "priceDelta": 0 },
+          { "id": "salad-12", "label": "Salad Greens (12 pods)", "priceDelta": 0 },
+          { "id": "flowers-12", "label": "Edible Flowers (12 pods)", "priceDelta": 15 },
+          { "id": "custom-24", "label": "Custom Mix (24 pods)", "priceDelta": 35 }
+        ]
+      }
     }
   },
   "footer": {
