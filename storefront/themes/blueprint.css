@@ -97,6 +97,17 @@
   --transition-normal: 150ms ease;
   --transition-slow: 250ms ease;
 
+  /* Unified Motion Tokens */
+  --motion-fast: 0ms;
+  --motion-base: 0ms;
+  --motion-modal: 0ms;
+  --motion-drawer: 0ms;
+  --motion-hero: 10000ms;
+
+  --ease-out-expo: cubic-bezier(0, 0, 1, 1);
+  --ease-out-back: cubic-bezier(0, 0, 1, 1);
+  --ease-hero: cubic-bezier(0, 0, 1, 1); /* Linear frame-accurate */
+
   /* Z-index */
   --z-dropdown: 100;
   --z-sticky: 200;
