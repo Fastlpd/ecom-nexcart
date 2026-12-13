@@ -1,13 +1,37 @@
-# NexCart Render
+# Nexcartia Theme
 
-[![CI](https://img.shields.io/badge/CI-ready-2ea44f)](https://github.com/Fastlpd/ecom-nexcart)
-[![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
-[![Puppeteer](https://img.shields.io/badge/Puppeteer-24%2B-40B5A4)](https://pptr.dev/)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+> **Nexcartia Theme** — A high-performance, motion-first e-commerce storefront system designed for seamless Shopify integration. It combines cinematic marketing storytelling with a responsive, data-driven application layer, ensuring a premium "Calm Precision" experience across pet, smart home, and travel gear collections.
 
-## Executive Overview
+## Core Architecture
 
-NexCart Render (`Fastlpd/ecom-nexcart`) is an enterprise-ready AI e-commerce creative infrastructure and rendering engine. It transforms raw product data, brand direction, and commerce assets into production-ready Pinterest imagery and short-form MP4 videos at scale.
+Nexcartia is engineered to bridge the gap between editorial-grade visual design and high-conversion e-commerce performance.
+
+- **Motion-First Infrastructure**: Built on a centralized `lib/motion-tokens.ts` design system that provides unified timing, easing, and spring choreography across the storefront.
+- **Cast & Render Hero**: Scroll-linked video architecture that uses `requestAnimationFrame` and binary blob preloading for zero-latency, buttery-smooth frame scrubbing.
+- **Card Flow System**: Modular `ProductCard`, `CategoryFilter`, and `QuickViewModal` components featuring velocity-aware stagger animations (`useScrollVelocity`) and a unified state machine for REST, HOVER, ACTIVE, and QUICK-VIEW states.
+- **Shopify Integration-Ready**: Built with a normalized, framework-agnostic schema (`types/nexcartia.ts`) and adapter layer (`lib/shopify-adapter.ts`), ensuring easy porting to Shopify Liquid themes or Hydrogen/Remix.
+
+## Features
+
+- **Multi-Theme Engine**: Editorial, Campaign, and Blueprint themes with calibrated Paper/Ink color palettes and CSS custom property motion overrides.
+- **Performance Optimized**: No layout thrashing, strict adherence to `prefers-reduced-motion`, and lazy-loaded assets ensure high Lighthouse performance scores.
+- **Interactive Catalog**: Velocity-driven stagger entrances and deep-linked quick-view state management designed for high-engagement product discovery.
+
+## Getting Started
+
+1. **Install Dependencies**:
+   ```bash
+   npm install
+   ```
+
+2. **Run Development Server**:
+   ```bash
+   npm start
+   ```
+
+3. **Shopify Integration**:
+   Refer to `SHOPIFY_THEME_MERGE.md` for the technical mapping guide to integrate Nexcartia components directly into your existing Shopify environment.
+
 
 The platform includes a **public interactive storefront** served on `GET /`, featuring a multi-language switcher (English, Spanish, French, Japanese with RTL support), multiple design themes (Editorial Storefront, High-Contrast Campaign Grid, Infrastructure Blueprint), a sample catalog of realistic products, and an interactive live template previewer with frame scrubber.
 
